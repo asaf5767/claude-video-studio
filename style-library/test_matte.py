@@ -46,6 +46,21 @@ def probe(path):
     return json.loads(out)['streams'][0]
 
 
+def probe_fg(path):
+    """fg.webm through libvpx-vp9, the decoder that keeps VP9 alpha. ffprobe 6 cannot force a decoder
+    (`-c:v` is ffprobe 7.1+), so decode with ffmpeg: frames counted from framecrc, alpha proven by
+    alphaextract (it refuses a frame without an alpha plane)."""
+    ffmpeg = shutil.which('ffmpeg')
+    size = probe(path)
+    crc = subprocess.run([ffmpeg, '-nostdin', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', str(path), '-map', '0:v:0',
+                          '-f', 'framecrc', '-'], check=True, capture_output=True, text=True).stdout
+    alpha = subprocess.run([ffmpeg, '-nostdin', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', str(path), '-frames:v', '1',
+                            '-vf', 'alphaextract', '-f', 'null', '-'], capture_output=True).returncode == 0
+    return {'width': size['width'], 'height': size['height'],
+            'nb_read_frames': str(sum(1 for line in crc.splitlines() if line and not line.startswith('#'))),
+            'pix_fmt': 'yuva420p' if alpha else 'no alpha'}
+
+
 class BackendChoiceTests(unittest.TestCase):
     def test_backend_auto_picks_first_available(self):
         backends = {'first': FakeBackend('first', ok=False), 'second': FakeBackend('second'),
@@ -187,10 +202,7 @@ class OutputTests(unittest.TestCase):
         alpha = probe(self.out / 'alpha.mp4')
         self.assertEqual((alpha['width'], alpha['height'], alpha['r_frame_rate'], alpha['nb_read_frames']),
                          (320, 568, '30/1', '30'))
-        fg = subprocess.run([shutil.which('ffprobe'), '-v', 'error', '-c:v', 'libvpx-vp9', '-select_streams', 'v:0',
-                             '-count_frames', '-show_entries', 'stream=width,height,nb_read_frames,pix_fmt',
-                             '-of', 'json', str(self.out / 'fg.webm')], check=True, capture_output=True, text=True)
-        fg = json.loads(fg.stdout)['streams'][0]
+        fg = probe_fg(self.out / 'fg.webm')
         self.assertEqual((fg['width'], fg['height'], fg['nb_read_frames']), (320, 568, '30'))
         self.assertEqual(fg['pix_fmt'], 'yuva420p')
         self.assertFalse(any(p.name.startswith('.matte-') for p in self.out.iterdir()), 'work folder left behind')
@@ -329,9 +341,7 @@ class OutputTests(unittest.TestCase):
         record = json.loads((self.out / 'matte.json').read_text(encoding='utf-8'))
         self.assertEqual((record['fps'], record['vfr_input'], record['retime_filter']), ('30/1', True, 'fps=30/1'))
         alpha = probe(self.out / 'alpha.mp4')
-        fg = subprocess.run([shutil.which('ffprobe'), '-v', 'error', '-c:v', 'libvpx-vp9', '-select_streams', 'v:0',
-                             '-count_frames', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0',
-                             str(self.out / 'fg.webm')], check=True, capture_output=True, text=True).stdout.strip()
+        fg = probe_fg(self.out / 'fg.webm')['nb_read_frames']
         self.assertEqual(alpha['r_frame_rate'], '30/1')
         self.assertEqual(int(alpha['nb_read_frames']), result['frames'])
         self.assertEqual(int(fg), result['frames'])
