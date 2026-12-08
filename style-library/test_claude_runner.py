@@ -30,7 +30,7 @@ FAKE = Path(__file__).resolve().parent / 'fixtures' / 'fake_claude.py'
 REPO = Path(__file__).resolve().parents[1]
 # Written out by hand (not built from the runner's constants): RULINGS R48 + R51 + R53's exact rule set.
 EDIT_HELPERS = ['progress.py', 'prepare_media.py', 'transcribe.py', 'new_version.py', 'cut.py', 'captions.py',
-                'matte.py', 'register_version.py', 'hf.py check', 'hf.py render', 'hf.py --help',
+                'matte.py', 'register_version.py', 'hf.py check', 'hf.py render', 'hf.py --help', 'check_rules.py',
                 'addons_voice.py', 'addons_image.py', 'media.py ffmpeg', 'media.py ffprobe']
 NO_WRITE = ['**/*.py', '**/*.pyw', '**/*.pyc', '**/*.pyd', '**/*.pth', '**/*.js', '**/*.mjs', '**/*.cjs',
             '**/*.bat', '**/*.cmd', '**/*.exe', '**/*.com', '**/*.ps1', '**/*.vbs', '**/*.wsf',

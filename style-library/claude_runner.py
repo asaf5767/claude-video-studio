@@ -62,7 +62,7 @@ PYTHONS = ('python', 'python3')
 HELPERS = {
     'edit': ('scripts/progress.py', 'scripts/prepare_media.py', 'scripts/transcribe.py', 'scripts/new_version.py',
              'scripts/cut.py', 'scripts/captions.py', 'scripts/matte.py', 'scripts/register_version.py',
-             'scripts/hf.py check', 'scripts/hf.py render', 'scripts/hf.py --help',
+             'scripts/hf.py check', 'scripts/hf.py render', 'scripts/hf.py --help', 'scripts/check_rules.py',
              'scripts/addons_voice.py', 'scripts/addons_image.py',
              'scripts/media.py ffmpeg', 'scripts/media.py ffprobe'),
     # R53: learn-style reads another creator's content, so it gets no shell at all.

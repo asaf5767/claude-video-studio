@@ -249,6 +249,7 @@ docs/skills/review-loop.md
 docs/skills/captions.md
 docs/skills/composition.md
 docs/skills/sound.md
+docs/skills/five-rules.md
 scripts/progress.py
 scripts/prepare_media.py
 scripts/cut.py
@@ -256,6 +257,7 @@ scripts/captions.py
 scripts/new_version.py
 scripts/register_version.py
 scripts/check_card.py
+scripts/check_rules.py
 scripts/check_skills.py
 style-library/test_progress.py
 style-library/test_prepare_media.py
@@ -264,6 +266,7 @@ style-library/test_captions.py
 style-library/test_new_version.py
 style-library/test_register_version.py
 style-library/test_check_card.py
+style-library/test_check_rules.py
 style-library/test_skills.py
 style-library/inspiration.py
 style-library/test_inspiration.py
@@ -276,6 +279,7 @@ README.en.md
 .claude/skills/setup-studio/SKILL.md
 style-library/test_start.py
 docs/USABILITY-CHECK.md
+docs/GUIDE.md
 docs/screenshots/01-home.png
 docs/screenshots/02-materials-and-choices.png
 docs/screenshots/03-effects.png

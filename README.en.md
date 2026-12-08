@@ -62,6 +62,18 @@ Paste a link or drop a reel you like, and the studio learns its style (pace, cap
 
 <img src="docs/screenshots/07-inspiration.png" alt="Saving inspiration: a link or file of a reel you like" width="460">
 
+## The five rules
+
+Every video the studio edits follows five rules, so it doesn't look like a template:
+
+1. **Cut every silence.** Plain cuts only, no fancy transitions.
+2. **One font** for the whole video, and captions without heavy styling.
+3. **Real material, straight and big.** Your own screenshots, never flying, floating or with rounded corners.
+4. **One motion style.** If something moves, it moves the same way all video.
+5. **Leave parts unedited.** In the plan you approve, every part is marked Plain or Edited.
+
+Your notes always win: ask for something else and that is what happens. Step-by-step guide (Hebrew, with a short English section): [docs/GUIDE.md](docs/GUIDE.md).
+
 ## What is in the studio
 
 - **Hebrew interface** (switch to English with one tap), right-to-left captions.

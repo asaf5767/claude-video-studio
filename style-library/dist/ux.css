@@ -155,3 +155,4 @@ footer{flex-wrap:wrap;font-size:13px;gap:20px}footer .footer-links{display:flex;
 .addon-status{font-size:12px;color:var(--dim);margin-block-start:8px;min-height:1.4em}
 .addon-status.connected{color:#8fd99f}
 .addon-clear{margin-block-start:10px}
+.frame-edit{display:inline-block;font-size:12px;font-weight:650;line-height:1;padding:5px 9px;border-radius:999px;margin:0 0 8px}.frame-edit[data-edit=plain]{background:#eef0e6;color:#445114}.frame-edit[data-edit=edited]{background:#DCE5A9;color:#2b330c}.project-thumbs button{position:relative}.thumb-plain{position:absolute;top:4px;inset-inline-start:4px;font-style:normal;font-size:9px;font-weight:650;background:rgba(255,255,255,.92);color:#445114;padding:2px 5px;border-radius:999px}
