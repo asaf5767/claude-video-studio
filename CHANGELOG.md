@@ -9,7 +9,8 @@
 - The storyboard is the plan you approve: every beat shows a Plain or Edited label (`"edit"` in frames.json, kept by `register_version.py`). Older storyboards without labels look as before.
 - Look cards Headline and Collage no longer ask for constant motion, a second title font, drifting cutouts or decorated screenshots. Signature is listed first.
 - New Hebrew step-by-step guide, `docs/GUIDE.md`, linked from the README.
-- No dependency, renderer or owner-data change. Update from the studio's Updates page as before (docs/UPDATING.md); projects, libraries, scripts and approvals are kept.
+- Security: lockfile-only patch updates of the renderer's transitive packages (ws 8.23.1, hono 4.13.24, @hono/node-server 2.1.11) clear the npm audit findings; HyperFrames stays 0.9.16 and a sample render was checked. The cut-out tests now decode VP9 alpha with ffmpeg, so they pass on ffprobe 6 too.
+- No renderer or owner-data change. Update from the studio's Updates page as before (docs/UPDATING.md); projects, libraries, scripts and approvals are kept.
 
 ## 0.1.0-beta.11 — Safer existing-studio updates — 2026-11-05
 
