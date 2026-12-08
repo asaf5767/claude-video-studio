@@ -119,7 +119,7 @@ def _run_talking_head_fake(project):
     frame = board / '01.jpg'
     subprocess.run([ffmpeg, '-nostdin', '-v', 'error', '-y', '-ss', '1.0', '-i', str(version_dir / 'cut.mp4'),
                     '-frames:v', '1', str(frame)], check=True, capture_output=True)
-    frames = [{'path': 'versions/v01/storyboard/01.jpg', 'title': 'פתיחה', 'note': 'בדיקת עשן אוטומטית'}]
+    frames = [{'path': 'versions/v01/storyboard/01.jpg', 'title': 'פתיחה', 'note': 'בדיקת עשן אוטומטית', 'edit': 'plain'}]
     (board / 'frames.json').write_text(json.dumps(frames, ensure_ascii=False, indent=2), encoding='utf-8')
     shutil.copy2(version_dir / 'cut.mp4', version_dir / 'renders' / 'draft.mp4')
     register_version.register_version(

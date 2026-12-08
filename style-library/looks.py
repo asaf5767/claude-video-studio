@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 LOOKS_DIR = Path(__file__).resolve().parents[1] / 'looks'
-IDS = ('soft', 'collage', 'signature', 'headline')
+IDS = ('signature', 'soft', 'collage', 'headline')  # Studio 2: Signature first, the default look
 REQUIRED_KEYS = ('id', 'name_he', 'name_en', 'captions', 'titles', 'pace', 'transitions',
                   'graphics', 'music', 'sfx', 'hook', 'avoid')
 # Everything GET /look-files/<id>/<file> is allowed to serve. card.md goes out through

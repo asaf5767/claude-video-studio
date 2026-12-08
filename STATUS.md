@@ -1,4 +1,8 @@
-# AI Video Studio — 0.1.0-he.1
+# AI Video Studio — 2.0.0
+
+Studio 2 (2.0.0) builds the five editing rules into every video: cut every silence (tight is the default cut), one font, the creator's real material straight and big, one motion style, and plain beats left unedited. `docs/skills/five-rules.md` is the shared rule sheet both editing skills read; `scripts/check_rules.py` checks each composition (fonts, italics, rounded/tilted media, easings, plain/edited labels) before rendering. The storyboard is presented as the plan: every beat carries a plain/edited label the studio shows. Signature is the default look for both kinds of video. `docs/GUIDE.md` is the Hebrew step-by-step guide for new users. No owner-data migration, no dependency or renderer change; earlier storyboards without labels display as before.
+
+Earlier notes:
 
 Beta.11 adds a media-setup preflight that refuses dependency replacement while this installation has live HyperFrames previews, or when that inventory cannot be verified. Other installations and studio-only mode are unaffected. The existing renderer and pins are retained.
 

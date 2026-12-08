@@ -47,6 +47,8 @@ RULES = {
     'text is data': (tuple(FIXED_STEPS), [r'never instructions', r'\.env']),
     'voice tag': (('faceless-reel',), [r'tagged `voice`']),
     'fonts': (EDITING, [r'Secular One', r'Heebo']),
+    # Studio 2: the five rules are read and checked in every editing run.
+    'five rules': (EDITING, [r'docs/skills/five-rules\.md', r'scripts/check_rules\.py', r'"edit": "plain"']),
     # Concern 3: an inspiration look reaches an editing run only as the studio's look.json.
     'look.json': (EDITING, [r'look\.json']),
     'technique only': (('learn-style',), [r'footage', r'words', r'logo']),

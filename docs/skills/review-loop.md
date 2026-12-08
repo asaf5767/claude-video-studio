@@ -60,7 +60,7 @@ A storyboard is real frames of the edit, not a description: render the draft (se
 python "<studio>/scripts/media.py" ffmpeg -nostdin -v error -n -ss 2.40 -i "projects/<id>/versions/v01/renders/draft.mp4" -frames:v 1 -vf scale=540:-2 -q:v 3 "projects/<id>/versions/v01/storyboard/03.jpg"
 ```
 
-Look at every still with Read before registering: captions readable and inside the frame, nothing over the eyes or mouth, no empty or black frame, Hebrew letters in the right order. Fix and re-render if not. Then write `versions/vNN/storyboard/frames.json`: `[{"path": "versions/v01/storyboard/01.jpg", "title": "<beat, 2-5 words>", "note": "<what happens: words, caption, effect, sound>"}]` in the reply language.
+Look at every still with Read before registering: captions readable and inside the frame, nothing over the eyes or mouth, no empty or black frame, Hebrew letters in the right order. Fix and re-render if not. Then write `versions/vNN/storyboard/frames.json`: `[{"path": "versions/v01/storyboard/01.jpg", "title": "<beat, 2-5 words>", "note": "<what happens: words, caption, effect, sound>", "edit": "plain" | "edited"}]` in the reply language. `edit` tells the creator which beats stay simple (rule 5 in `docs/skills/five-rules.md`); the storyboard is the plan they approve.
 
 ## Register (never approves)
 

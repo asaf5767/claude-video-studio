@@ -88,6 +88,16 @@ class RegisterVersionTests(unittest.TestCase):
         self.assertTrue((self.project / 'review-notes.md').exists())
         self.assertNotIn('review_decision', record)
 
+    def test_storyboard_keeps_the_plain_or_edited_label(self):
+        (self.project / 'versions/v01/storyboard/frames.json').write_text(json.dumps([
+            {'path': 'versions/v01/storyboard/01.jpg', 'title': 'פתיחה', 'note': 'כותרת', 'edit': 'edited'},
+            {'path': 'versions/v01/storyboard/02.jpg', 'title': 'אמצע', 'note': 'רק מדבר', 'edit': 'plain'},
+            {'path': 'versions/v01/storyboard/02.jpg', 'title': 'סיום', 'note': 'קריאה', 'edit': '<b>x</b>'}],
+            ensure_ascii=False), encoding='utf-8')
+        self.storyboard()
+        frames = {a['id']: a for a in self.record()['artifacts']}['storyboard-v01']['frames']
+        self.assertEqual([f.get('edit') for f in frames], ['edited', 'plain', None])
+
     def test_next_version_keeps_history(self):
         self.storyboard()
         (self.project / 'versions/v02/renders').mkdir(parents=True)

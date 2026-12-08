@@ -1,6 +1,6 @@
 {
   "name": "studio-ivrit",
-  "version": "0.1.0-he.1",
+  "version": "2.0.0",
   "private": true,
   "description": "A local home for AI-assisted video edits, storyboards and creative references.",
   "engines": {

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 — Studio 2: the five rules — 2026-12-08
+
+- Every video follows five rules, in every look: cut every silence, one font, real material straight and big, one motion style, leave parts unedited. Shared rule sheet: `docs/skills/five-rules.md`. A creator's explicit note or choice still wins.
+- Talking head: the default cut is now tight (the cut choice shows "Tight (recommended)"); takes join with plain cuts. The old "something should change every 1.5-3 s" instruction is gone: about a third of the video stays plain, just the creator talking with captions.
+- Faceless: plain scenes (caption only) alongside built ones; Signature is the default look instead of Collage.
+- New `scripts/check_rules.py` checks each composition before rendering: one font family, no italics, no rounded corners/tilt/rotation on screenshots and videos (a presenter bubble is allowed), easing count, and plain/edited labels on the storyboard. Allowed for unattended runs.
+- The storyboard is the plan you approve: every beat shows a Plain or Edited label (`"edit"` in frames.json, kept by `register_version.py`). Older storyboards without labels look as before.
+- Look cards Headline and Collage no longer ask for constant motion, a second title font, drifting cutouts or decorated screenshots. Signature is listed first.
+- New Hebrew step-by-step guide, `docs/GUIDE.md`, linked from the README.
+- No dependency, renderer or owner-data change. Update from the studio's Updates page as before (docs/UPDATING.md); projects, libraries, scripts and approvals are kept.
+
 ## 0.1.0-beta.11 — Safer existing-studio updates — 2026-11-05
 
 - Before media setup installs anything, inspect the pinned renderer’s running preview inventory and stop safely if this installation owns an active preview or the inventory cannot be verified. Other installations are left running. Fresh installs and studio-only mode need no preview check.

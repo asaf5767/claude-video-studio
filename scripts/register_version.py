@@ -14,7 +14,8 @@ record as it is -- the fields the studio created (kind, video_language, created_
 every earlier version and every decision the creator saved in the studio, byte for byte --
 and only adds the new versions and makes the first one current. It works for the first
 storyboard of a draft and for a final video after the storyboard was approved alike.
-frames.json is [{"path", "title", "note"}] with project-relative JPEG paths. A final video
+frames.json is [{"path", "title", "note", "edit"}] with project-relative JPEG paths ("edit" is
+"plain" or "edited", the five rules' label; any other value is dropped). A final video
 also needs --poster (a JPEG frame of it): with it the descriptor carries the library entry
 seed (reference_entry + reference_poster_source) the studio needs when the creator marks the
 video final. Creates
@@ -70,6 +71,8 @@ def _library_seed(record, version, video, summary, lang):
             'media_path': f'projects/{record["id"]}/{video}'}
 
 
+EDIT_LABELS = ('plain', 'edited')  # Studio 2, rule 5: which beats stay just the creator talking
+
 def register_version(project, version, kind, *, frames=None, preview=None, cut=None, video=None, poster=None,
                      summary, next_step, lang='he'):
     project = Path(project)
@@ -85,6 +88,7 @@ def register_version(project, version, kind, *, frames=None, preview=None, cut=N
         try:
             rows = json.loads((project / _file(project, frames)).read_text(encoding='utf-8'))
             board = [{'path': _file(project, r['path']), 'title': str(r.get('title', '')), 'note': str(r.get('note', ''))}
+                     | ({'edit': r['edit']} if r.get('edit') in EDIT_LABELS else {})
                      for r in rows]
         except (ValueError, KeyError, TypeError) as error:
             raise RegisterError('register.failed', f'{frames}: {error}') from None
