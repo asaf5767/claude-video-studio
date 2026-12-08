@@ -52,7 +52,7 @@ One click and Claude starts working. The studio shows what it is doing right now
 
 ### 4. Review and approve
 
-For each storyboard scene: keep, change or remove, with a note in your own words. Claude fixes it from your notes, and at the end you get an MP4 ready for Instagram.
+The storyboard is the plan you approve. Every scene is marked Edited (a title, effect or screenshot) or Plain (just you talking). For each scene: keep, change or remove, with a note in your own words. Claude fixes it from your notes, and at the end you get an MP4 ready for Instagram.
 
 ![Storyboard review: scene by scene, with notes and approval](docs/screenshots/06-storyboard-review.png)
 
