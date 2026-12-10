@@ -18,7 +18,7 @@ from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 
-FAKE_SERVE = '''import argparse, json, os, sys, time
+FAKE_SERVE = '''import argparse, json, os, socketserver, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 ROOT = str(Path(__file__).resolve().parent)
@@ -34,7 +34,11 @@ class H(BaseHTTPRequestHandler):
         self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(body)
     def log_message(self, *args): pass
 parser = argparse.ArgumentParser(); parser.add_argument('--port', type=int); args = parser.parse_args()
-server = ThreadingHTTPServer(('127.0.0.1', args.port), H)
+class Server(ThreadingHTTPServer):
+    def server_bind(self):  # like serve.StudioServer: no slow reverse name lookup
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+server = Server(('127.0.0.1', args.port), H)
 note('listening on %s' % (server.server_address,))
 server.serve_forever()
 '''
@@ -149,6 +153,17 @@ class ServeStartupTests(unittest.TestCase):
         source = (HERE / 'serve.py').read_text(encoding='utf-8')
         self.assertIn("if __name__=='__main__':\n    refresh_tool_path()", source)
         self.assertIn("'pid':os.getpid()", source)
+
+    def test_server_starts_without_a_reverse_name_lookup(self):
+        # macOS runners stalled 30+ s in socket.getfqdn before the port listened.
+        import serve
+        with patch('socket.getfqdn', side_effect=AssertionError('no name lookup')):
+            server = serve.StudioServer(('127.0.0.1', 0), serve.Handler)
+        try:
+            self.assertEqual(server.server_name, '127.0.0.1')
+            self.assertEqual(server.server_port, server.server_address[1])
+        finally:
+            server.server_close()
 
     def test_one_launch_js_template_for_start_and_serve(self):
         # Controller queue Q2: start.py and serve.py both write dist/launch.js through atomic.py.

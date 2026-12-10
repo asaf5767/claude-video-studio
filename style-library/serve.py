@@ -2,7 +2,7 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
-import argparse, json, mimetypes, os, re, sys
+import argparse, json, mimetypes, os, re, socketserver, sys
 from library import BASE, STUDIO, catalog, entry_map, reference_brief, context_handoff, site_settings, ui_language, set_ui_language, ui_motion, set_ui_motion, welcome_seen, set_welcome_seen
 from project_index import public_index, get_file, get_asset, get_asset_poster, starter_request_text
 from review_actions import apply_decision, ReviewError
@@ -667,6 +667,13 @@ class StudioServer(ThreadingHTTPServer):
     list sometimes failed to load. Daemon threads let Ctrl+C stop the studio right away."""
     request_queue_size = 64
     daemon_threads = True
+
+    def server_bind(self):
+        # The stdlib version also runs socket.getfqdn(host), a reverse name lookup that can
+        # stall for 30+ seconds on some Macs before the port starts listening; start.py then
+        # reports that the gallery never became ready. Loopback needs no host name.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 def refresh_tool_path():
