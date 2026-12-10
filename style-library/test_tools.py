@@ -19,7 +19,8 @@ class ResolveTests(unittest.TestCase):
         which.assert_called_once_with('npm')
 
     def test_resolve_missing_raises(self):
-        with patch.object(tools.shutil, 'which', return_value=None):
+        # No Homebrew fallback either: a macOS runner has real tools in /usr/local/bin.
+        with patch.object(tools.shutil, 'which', return_value=None), patch.object(tools, 'MAC_BREW_DIRS', ()):
             with self.assertRaises(tools.ToolMissing) as error:
                 tools.resolve('npm')
         self.assertEqual(str(error.exception), 'npm')

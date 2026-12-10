@@ -21,7 +21,8 @@ class NodeVersionTests(unittest.TestCase):
             with self.subTest(version=version), patch.object(setup.shutil,'which',return_value='/node'), patch.object(setup.subprocess,'run',return_value=setup.subprocess.CompletedProcess(['node'],0,stdout=version)):
                 self.assertEqual(setup.node_supported(),supported)
     def test_missing_or_failed_node_check_is_not_ready(self):
-        with patch.object(setup.shutil,'which',return_value=None):self.assertFalse(setup.node_supported())
+        # No Homebrew fallback either: a macOS runner has a real node in /usr/local/bin or /opt/homebrew/bin.
+        with patch.object(setup.shutil,'which',return_value=None),patch.object(setup.tools,'MAC_BREW_DIRS',()):self.assertFalse(setup.node_supported())
         with patch.object(setup.shutil,'which',return_value='/node'),patch.object(setup.subprocess,'run',side_effect=OSError('unavailable')):self.assertFalse(setup.node_supported())
     def test_old_node_stops_full_setup_before_any_install_or_owner_write(self):
         with tempfile.TemporaryDirectory() as folder:
