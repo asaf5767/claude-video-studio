@@ -89,7 +89,7 @@ while True:
     if info and info.get('root')==str(BASE):break
     code=process.poll();waited=time.monotonic()-began
     if code is not None or waited>30:
-        why=f'server exited with code {code}' if code is not None else (f'no answer from {url} after {waited:.0f} s; '
+        why=f'server exited with code {code}' if code is not None else (f'no answer from {url} after {waited:.0f} s (from {began:.2f}); '
             f'port {"accepts" if port_open(port) else "refuses"} connections; last error: {last_error!r}')
         if info:why+=f'; it answered for root {info.get("root")!r}'
         raise RuntimeError(f'Gallery did not become ready ({why}); see runtime/server.log.')

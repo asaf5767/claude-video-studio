@@ -18,19 +18,25 @@ from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 
-FAKE_SERVE = '''import argparse, json, os, time
+FAKE_SERVE = '''import argparse, json, os, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 ROOT = str(Path(__file__).resolve().parent)
+def note(text):  # lands in runtime/server.log, shown when a start fails
+    print(f'{time.monotonic():.2f} {text}', file=sys.stderr, flush=True)
+note('fake server starting')
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
+        note('request ' + self.path)
         if Path(ROOT, 'slow').exists():
             time.sleep(1.5)  # a busy older server: slower than the old 1 s check, faster than 3 s
         body = json.dumps({'app': 'ai-video-studio', 'root': ROOT, 'pid': os.getpid()}).encode()
         self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(body)
     def log_message(self, *args): pass
 parser = argparse.ArgumentParser(); parser.add_argument('--port', type=int); args = parser.parse_args()
-ThreadingHTTPServer(('127.0.0.1', args.port), H).serve_forever()
+server = ThreadingHTTPServer(('127.0.0.1', args.port), H)
+note('listening on %s' % (server.server_address,))
+server.serve_forever()
 '''
 
 OPENED = '''import sys
