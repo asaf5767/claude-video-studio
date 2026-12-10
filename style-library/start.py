@@ -77,11 +77,15 @@ process=launch([sys.executable,str(BASE/'serve.py'),'--port',str(port)],log)
 url=f'http://127.0.0.1:{port}'
 # Python's HTTPServer looks up the host's name (socket.getfqdn) before it listens; on some
 # Macs that reverse lookup alone takes several seconds. Keep waiting while the server is alive.
-deadline=time.monotonic()+30
+began=time.monotonic()
 while True:
     info=health(url,.3)
     if info and info.get('root')==str(BASE):break
-    if process.poll() is not None or time.monotonic()>deadline:raise RuntimeError('Gallery did not become ready; see runtime/server.log.')
+    code=process.poll();waited=time.monotonic()-began
+    if code is not None or waited>30:
+        why=f'server exited with code {code}' if code is not None else f'no answer from {url} after {waited:.0f} s'
+        if info:why+=f'; it answered for root {info.get("root")!r}'
+        raise RuntimeError(f'Gallery did not become ready ({why}); see runtime/server.log.')
     time.sleep(.1)
 # The server's own pid (a Windows venv python.exe is a launcher with a different child pid).
 result={'url':url,'pid':info.get('pid',process.pid),'root':str(BASE),'host':'127.0.0.1'};state.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');write_launcher(url);print(json.dumps(result));open_browser(url)
