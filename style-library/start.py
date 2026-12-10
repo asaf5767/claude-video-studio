@@ -26,9 +26,15 @@ def message(key,**values):
         return setup_messages.message(key,lang if lang in ('he','en') else 'he').format(**values)
     except ImportError:
         return 'The studio is already open and we could not confirm it is this folder\'s own, so we did not close it. It keeps running at {url}.'.format(**values)
+last_error=None
 def health(url,timeout):
+    global last_error
     try:return json.load(urllib.request.urlopen(url+'/api/health',timeout=timeout))
-    except Exception:return None
+    except Exception as error:last_error=error;return None
+def port_open(port):
+    with socket.socket() as s:
+        s.settimeout(1)
+        return s.connect_ex(('127.0.0.1',port))==0
 def stop(old):
     """Stop the recorded server only when it answers as this installation with the recorded pid."""
     info=health(old['url'],LIVE_TIMEOUT)
@@ -83,7 +89,8 @@ while True:
     if info and info.get('root')==str(BASE):break
     code=process.poll();waited=time.monotonic()-began
     if code is not None or waited>30:
-        why=f'server exited with code {code}' if code is not None else f'no answer from {url} after {waited:.0f} s'
+        why=f'server exited with code {code}' if code is not None else (f'no answer from {url} after {waited:.0f} s; '
+            f'port {"accepts" if port_open(port) else "refuses"} connections; last error: {last_error!r}')
         if info:why+=f'; it answered for root {info.get("root")!r}'
         raise RuntimeError(f'Gallery did not become ready ({why}); see runtime/server.log.')
     time.sleep(.1)
