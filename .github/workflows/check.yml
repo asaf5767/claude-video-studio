@@ -45,7 +45,11 @@ jobs:
           if [ "$RUNNER_OS" = "Linux" ]; then
             sudo apt-get update && sudo apt-get install -y ffmpeg
           elif [ "$RUNNER_OS" = "macOS" ]; then
-            brew install ffmpeg
+            # Homebrew's plain ffmpeg formula no longer ships zimg (the zscale filter used for
+            # HLG/PQ tone mapping) or libwebp; ffmpeg-full does. Put it first on PATH.
+            brew install ffmpeg-full
+            echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
+            "$(brew --prefix ffmpeg-full)/bin/ffmpeg" -hide_banner -filters | grep -q ' zscale '
           else
             choco install ffmpeg -y
           fi
